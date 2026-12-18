@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Bizkorp Commercial Growth</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#0a0f18', 
+                        navy: '#1b263b', 
+                        white: '#ffffff',
+                        grey: '#9ca3af', 
+                        gold: '#d4af37', 
+                        red: '#cc0000', 
+                        borderline: 'rgba(255, 255, 255, 0.08)' 
+                    },
+                    fontFamily: {
+                        comfortaa: ['Comfortaa', 'cursive'],
+                        quicksand: ['Quicksand', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+html {
+            font-size: 18px;
+        }
+        body {
+            background-color: #1b263b; color: #9ca3af; font-family: 'Quicksand', sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, h5, h6, .brand-font {
+            font-family: 'Comfortaa', cursive; color: #ffffff; font-weight: 600;
+        }
+        
+        /* LIQUID GLASSMORPHISM */
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.2); border-left: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.2), inset 0 0 20px rgba(255, 255, 255, 0.02);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden;
+        }
+        .glass-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 100%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 100%);
+            opacity: 0.5; pointer-events: none;
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(255, 255, 255, 0.02) 100%);
+            box-shadow: 0 15px 40px 0 rgba(0, 0, 0, 0.4), inset 0 0 30px rgba(212, 175, 55, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .btn-primary { border: 1px solid #d4af37; background-color: rgba(212, 175, 55, 0.05); color: #d4af37; transition: all 0.3s ease; position: relative; z-index: 1; border-radius: 9999px; display: inline-block;}
+        .btn-primary:hover { background-color: #d4af37; color: #0a0f18; box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+
+        #hero-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.7; }
+        .relative-z { position: relative; z-index: 10; }
+        ::selection { background: #d4af37; color: #0a0f18; }
+        .scroll-anim { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .scroll-anim.visible { opacity: 1; transform: translateY(0); }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Unified Header -->
+    <header class="fixed w-full top-0 z-50 bg-charcoal/80 backdrop-blur-xl border-b border-borderline">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+            <a href="index.html" class="brand-font text-2xl tracking-widest uppercase flex items-center gap-3">
+                <img src="https://i.ibb.co/v6Qxv7h6/white-32-32.png" alt="Bizkorp Logo" class="w-6 h-6 object-contain"> Bizkorp
+            </a>
+            <nav class="hidden lg:flex items-center gap-10 text-sm font-medium tracking-wide">
+                <a href="index.html" class="text-gold transition-colors duration-300">Home</a>
+                <a href="about.html" class="hover:text-gold transition-colors duration-300">About Us</a>
+                
+                <div class="relative group">
+                    <a href="services.html" class="hover:text-gold transition-colors pb-8">Services</a>
+                    <div class="absolute left-0 top-14 w-64 bg-charcoal border border-borderline rounded-sm shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                        <a href="services.html#gtm-strategy" class="block px-4 py-3 text-grey hover:bg-white/5 hover:text-white border-b border-borderline">GTM Strategy</a>
+                        <a href="services.html#performance-marketing" class="block px-4 py-3 text-grey hover:bg-white/5 hover:text-white border-b border-borderline">Performance Marketing</a>
+                        <a href="services.html#ai-automation" class="block px-4 py-3 text-grey hover:bg-white/5 hover:text-white">AI Automation</a>
+                    </div>
+                </div>
+
+                <a href="contact.html" class="hover:text-gold transition-colors duration-300">Contact Us</a>
+                <a href="contact.html" class="text-gold border border-gold/50 hover:bg-gold hover:text-charcoal px-6 py-2.5 rounded-full transition-all duration-300 uppercase text-xs tracking-widest">
+                    Book a Call
+                </a>
+            </nav>
+            <button class="lg:hidden text-grey hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </header>   
+    <!-- ========================================== -->
+    <!-- 1. GTM STRATEGY SECTION -->
+    <!-- ========================================== -->
+    <section id="gtm-strategy" class="py-24 bg-charcoal relative-z border-t border-borderline">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            
+            <div class="max-w-4xl mb-16 scroll-anim">
+                <h4 class="text-gold text-xs uppercase tracking-widest mb-3">Go-to-market strategy</h4>
+                <h2 class="text-4xl md:text-5xl text-white font-comfortaa mb-6">Go-to-Market Strategy for Emerging D2C Brands</h2>
+                <p class="text-xl text-grey font-light mb-8">For Tamil Nadu consumer brands that want to move from product ambition to a clear, commercially grounded path to demand, conversion, retention, and expansion.</p>
+                <div class="glass-card p-6 border-l-4 border-gold inline-block">
+                    <p class="text-sm text-white font-medium">A product can be good and still struggle to scale. Growth depends on whether the right customer understands why your brand matters, why they should choose it now, where they can buy it, and why they should return.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-24">
+                <div class="scroll-anim">
+                    <h3 class="text-2xl font-comfortaa text-white mb-6">Why D2C brands struggle to scale</h3>
+                    <p class="text-grey text-sm mb-6">D2C brands often begin with a strong product idea, category knowledge, or local market opportunity. The challenge appears when they try to grow beyond early buyers, friends and family networks, distributor relationships, organic demand, or a single city.</p>
+                    <p class="text-white text-sm font-medium mb-4">The issue is rarely only “marketing.” It is often one or more of the following:</p>
+                    <ul class="space-y-3 text-sm text-grey">
+                        <li class="flex items-start gap-2"><span class="text-gold mt-1">•</span> The brand has not defined the most valuable customer segment</li>
+                        <li class="flex items-start gap-2"><span class="text-gold mt-1">•</span> The product solves a real problem but is not positioned clearly</li>
+                        <li class="flex items-start gap-2"><span class="text-gold mt-1">•</span> The offer does not create a compelling reason to buy now</li>
+                        <li class="flex items-start gap-2"><span class="text-gold mt-1">•</span> The pricing does not support acquisition, margin, or channel economics</li>
+                        <li class="flex items-start gap-2"><span class="text-gold mt-1">•</span> The brand is using channels because they are popular, not because they fit customer behaviour</li>
+                        <li class="flex items-start gap-2"><span class="text-gold mt-1">•</span> Customer acquisition is disconnected from repeat purchase and retention</li>
+                        <li class="flex items-start gap-2"><span class="text-gold mt-1">•</span> The founder is unsure whether to expand products, cities, audiences, or channels first</li>
+                        <li class="flex items-start gap-2"><span class="text-gold mt-1">•</span> Competitors are easy to describe, but differentiation is hard to articulate</li>
+                        <li class="flex items-start gap-2"><span class="text-gold mt-1">•</span> Growth decisions are being made without a view of CAC, contribution, retention, and lifetime value</li>
+                    </ul>
+                </div>
+
+                <div class="scroll-anim delay-100">
+                    <div class="glass-card p-10 h-full">
+                        <h3 class="text-2xl font-comfortaa text-white mb-6">Tamil Nadu opportunity</h3>
+                        <p class="text-sm text-grey leading-relaxed mb-6">Consumer brands emerging from Coimbatore, Madurai, Tiruppur, Erode, Salem, Trichy, Thanjavur, Tirunelveli, and other cities across Tamil Nadu bring genuine advantages: close customer understanding, category roots, supplier and product knowledge, regional relationships, and entrepreneurial discipline.</p>
+                        <p class="text-sm text-white font-medium">The next stage is not to become a generic online brand. It is to build a growth system strong enough to compete beyond the geography where the business began.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-16 scroll-anim text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl font-comfortaa text-white mb-4">The GTM diagnostic</h2>
+                <p class="text-grey text-lg">Before scaling demand, answer the questions that determine whether demand can scale.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-24">
+                <div class="glass-card p-6 scroll-anim"><h4 class="text-gold font-comfortaa text-xl mb-2">1. Market</h4><p class="text-sm text-grey mb-3">We assess category conditions, demand signals, market structure, buying behaviour, growth opportunities, and practical entry or expansion options.</p><p class="text-xs text-white"><span class="text-gold font-bold">Key question:</span> Where is the most credible market opportunity?</p></div>
+                <div class="glass-card p-6 scroll-anim delay-100"><h4 class="text-gold font-comfortaa text-xl mb-2">2. Customer</h4><p class="text-sm text-grey mb-3">We identify the audience segments most likely to value, buy, repeat, and recommend the product.</p><p class="text-xs text-white"><span class="text-gold font-bold">Key question:</span> Who is the priority customer—and what job are they hiring the product to do?</p></div>
+                <div class="glass-card p-6 scroll-anim"><h4 class="text-gold font-comfortaa text-xl mb-2">3. Product</h4><p class="text-sm text-grey mb-3">We examine product-market fit, product architecture, proof points, packaging of the offer, and the role each product plays in acquisition, conversion, and retention.</p><p class="text-xs text-white"><span class="text-gold font-bold">Key question:</span> What exactly are customers buying beyond the product itself?</p></div>
+                <div class="glass-card p-6 scroll-anim delay-100"><h4 class="text-gold font-comfortaa text-xl mb-2">4. Positioning</h4><p class="text-sm text-grey mb-3">We define the category context, customer problem, point of difference, credibility signals, and the space the brand should own in the customer’s mind.</p><p class="text-xs text-white"><span class="text-gold font-bold">Key question:</span> Why should a customer choose this brand over an alternative?</p></div>
+                <div class="glass-card p-6 scroll-anim"><h4 class="text-gold font-comfortaa text-xl mb-2">5. Offer</h4><p class="text-sm text-grey mb-3">We shape how the product is presented, bundled, introduced, incentivised, and made easier to try or buy.</p><p class="text-xs text-white"><span class="text-gold font-bold">Key question:</span> Why should the customer act now?</p></div>
+                <div class="glass-card p-6 scroll-anim delay-100"><h4 class="text-gold font-comfortaa text-xl mb-2">6. Pricing</h4><p class="text-sm text-grey mb-3">We evaluate price positioning, margin implications, customer willingness to pay, discount discipline, bundle logic, and channel viability.</p><p class="text-xs text-white"><span class="text-gold font-bold">Key question:</span> Does pricing support both customer value perception and commercial sustainability?</p></div>
+                <div class="glass-card p-6 scroll-anim"><h4 class="text-gold font-comfortaa text-xl mb-2">7. Distribution</h4><p class="text-sm text-grey mb-3">We assess where and how customers should discover, evaluate, and purchase: direct website, marketplaces, retail, distributors, social commerce, partnerships, or a hybrid route.</p><p class="text-xs text-white"><span class="text-gold font-bold">Key question:</span> Which route to market best matches the customer and the business model?</p></div>
+                <div class="glass-card p-6 scroll-anim delay-100"><h4 class="text-gold font-comfortaa text-xl mb-2">8. Acquisition</h4><p class="text-sm text-grey mb-3">We identify the most credible channels for generating awareness, consideration, trial, and purchase.</p><p class="text-xs text-white"><span class="text-gold font-bold">Key question:</span> Which acquisition mechanisms can become predictable rather than experimental?</p></div>
+                <div class="glass-card p-6 scroll-anim"><h4 class="text-gold font-comfortaa text-xl mb-2">9. Retention</h4><p class="text-sm text-grey mb-3">We examine repeat purchase, product replenishment, customer experience, CRM, post-purchase communication, cross-sell, loyalty, and community opportunities.</p><p class="text-xs text-white"><span class="text-gold font-bold">Key question:</span> What makes the first purchase the beginning of a customer relationship?</p></div>
+                <div class="glass-card p-6 scroll-anim delay-100"><h4 class="text-gold font-comfortaa text-xl mb-2">10. Economics</h4><p class="text-sm text-grey mb-3">We connect growth ambition to customer acquisition cost, gross margin, average order value, repeat purchase, contribution, and lifetime value.</p><p class="text-xs text-white"><span class="text-gold font-bold">Key question:</span> Can the business afford the growth model it is trying to build?</p></div>
+            </div>
+
+            <h3 class="text-3xl text-white font-comfortaa mb-10 text-center scroll-anim">What Bizkorp can help build</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-24">
+                <div class="glass-card p-8 scroll-anim">
+                    <h4 class="text-white font-comfortaa text-lg mb-4">Market and customer intelligence</h4>
+                    <ul class="space-y-2 text-sm text-grey">
+                        <li>● Market research and opportunity assessment</li><li>● Customer interviews and insight synthesis</li><li>● Category, competitor, and substitute mapping</li><li>● Customer segmentation</li><li>● Ideal Customer Profile development</li><li>● TAM, SAM, and SOM assessment where appropriate</li><li>● Demand and purchase-behaviour analysis</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-8 scroll-anim delay-100">
+                    <h4 class="text-white font-comfortaa text-lg mb-4">Positioning and proposition</h4>
+                    <ul class="space-y-2 text-sm text-grey">
+                        <li>● Brand positioning architecture</li><li>● Value proposition design</li><li>● Differentiation strategy</li><li>● Messaging hierarchy</li><li>● Customer-facing proof points</li><li>● Offer and bundle strategy</li><li>● Pricing logic and presentation</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-8 scroll-anim">
+                    <h4 class="text-white font-comfortaa text-lg mb-4">Route-to-market strategy</h4>
+                    <ul class="space-y-2 text-sm text-grey">
+                        <li>● Launch planning</li><li>● Direct-to-consumer channel strategy</li><li>● Marketplace and distribution evaluation</li><li>● Geographic expansion planning</li><li>● Acquisition-channel prioritisation</li><li>● Demand-generation strategy</li><li>● Marketing and sales handoff design where relevant</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-8 scroll-anim delay-100">
+                    <h4 class="text-white font-comfortaa text-lg mb-4">Growth and retention model</h4>
+                    <ul class="space-y-2 text-sm text-grey">
+                        <li>● Acquisition-funnel strategy</li><li>● Landing-page and conversion-message recommendations</li><li>● CAC and LTV framework</li><li>● Retention strategy</li><li>● Repeat-purchase and reactivation planning</li><li>● CRM lifecycle recommendations</li><li>● Measurement dashboard design</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="glass-card p-8 mb-16 max-w-4xl mx-auto scroll-anim border-l-4 border-gold">
+                <h3 class="text-2xl text-white font-comfortaa mb-4">Is your brand ready to scale?</h3>
+                <p class="text-grey mb-6 text-sm">Use these questions as a founder-level diagnostic:</p>
+                <ul class="text-sm text-white font-medium space-y-3 mb-6">
+                    <li>● Can you clearly describe your highest-value customer without saying “everyone”?</li>
+                    <li>● Can your team explain why a buyer should choose you over the closest alternative?</li>
+                    <li>● Do you know which products drive acquisition, which drive margin, and which encourage repeat purchase?</li>
+                    <li>● Does your current pricing support customer acquisition, fulfilment, marketing, and profitability?</li>
+                    <li>● Do you know which channel is most likely to create scalable demand?</li>
+                    <li>● Can you identify where customers drop off between discovery and purchase?</li>
+                    <li>● Do you track repeat purchase, retention period, and the relationship between CAC and LTV?</li>
+                    <li>● Are you expanding because the model is ready—or because growth feels slow?</li>
+                    <li>● Does your founder-led knowledge exist in a usable system for the wider team?</li>
+                    <li>● Can you explain the next growth lever in one commercial sentence?</li>
+                </ul>
+                <p class="text-red font-semibold text-sm">If several answers are unclear, more marketing activity may not be the right first move.</p>
+            </div>
+            
+            <div class="text-center scroll-anim bg-navy p-12 rounded-3xl border border-white/5">
+                <p class="text-white mb-6 text-xl font-comfortaa">Build the market before you scale the spend.</p>
+                <a href="contact.html" class="btn-primary px-8 py-4 font-comfortaa text-sm uppercase tracking-widest font-semibold">Build Your GTM Strategy</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. PERFORMANCE MARKETING SECTION -->
+    <!-- ========================================== -->
+    <section id="performance-marketing" class="py-24 bg-navy relative-z border-t border-borderline">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            
+            <div class="max-w-4xl mb-16 scroll-anim">
+                <h4 class="text-gold text-xs uppercase tracking-widest mb-3">Performance marketing page</h4>
+                <h2 class="text-4xl md:text-5xl text-white font-comfortaa mb-6">Performance Marketing for Clinics, Beauty and Wellness Businesses</h2>
+                <p class="text-xl text-grey font-light mb-8">A measurable acquisition system for businesses where growth depends on more than lead volume: it depends on the journey from enquiry to appointment, show-up, conversion, repeat visit, and referral.</p>
+                <a href="contact.html" class="btn-primary px-8 py-4 font-comfortaa text-sm uppercase tracking-widest font-semibold inline-block">Improve Your Appointment Funnel</a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-24">
+                <div class="scroll-anim">
+                    <h3 class="text-2xl font-comfortaa text-white mb-4">Leads are not the outcome</h3>
+                    <p class="text-grey text-sm mb-4">A campaign can generate enquiries and still fail commercially.</p>
+                    <p class="text-grey text-sm mb-4">If leads are not qualified, followed up quickly, booked properly, reminded, converted, retained, and measured, advertising becomes a cost centre rather than a growth system.</p>
+                    <p class="text-white text-sm">Bizkorp helps appointment-driven businesses connect marketing activity to the operational journey that follows.</p>
+                </div>
+                <div class="scroll-anim delay-100">
+                    <div class="glass-card p-8 text-center h-full flex flex-col justify-center">
+                        <h4 class="text-white font-comfortaa mb-6 text-xl">The appointment growth funnel</h4>
+                        <div class="flex flex-wrap justify-center items-center gap-2 text-xs font-semibold uppercase text-gold">
+                            <span class="text-white">Traffic</span> &rarr; <span class="text-white">Lead</span> &rarr; <span class="text-white">Qualification</span> &rarr; <span class="text-white">Appointment</span> &rarr; <span class="text-white">Show-up</span> &rarr; <span class="text-white">Conversion</span> &rarr; <span class="text-white">Repeat</span> &rarr; <span>Referral</span>
+                        </div>
+                        <p class="text-xs text-grey mt-6">Every stage affects the final business outcome. Improving only ad performance while ignoring the rest creates misleading confidence.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-10 mb-24 scroll-anim">
+                <h3 class="text-2xl text-white font-comfortaa mb-6">What may be limiting your growth</h3>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-grey">
+                    <li>● Leads are becoming more expensive</li>
+                    <li>● Campaigns produce enquiries, but not enough quality appointments</li>
+                    <li>● Different staff members follow up differently—or not at all</li>
+                    <li>● Leads wait too long for a response</li>
+                    <li>● Offers are unclear or attract the wrong type of enquiry</li>
+                    <li>● Landing pages do not match the campaign message</li>
+                    <li>● There is no visibility between leads, bookings, procedures or services, and revenue</li>
+                    <li>● Retargeting and reactivation are inconsistent</li>
+                    <li>● Marketing teams report CPL while owners need to understand appointment and customer economics</li>
+                    <li>● The business depends too heavily on walk-ins, referrals, or seasonal demand</li>
+                </ul>
+            </div>
+
+            <h3 class="text-3xl text-white font-comfortaa mb-10 text-center scroll-anim">The Bizkorp acquisition system</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
+                <div class="glass-card p-6 scroll-anim"><h4 class="text-gold font-comfortaa mb-2">1. Market and local-demand research</h4><p class="text-xs text-grey">We review your service categories, local competition, customer intent, treatment or service decision journey, city-specific demand context, and existing reputation signals.</p></div>
+                <div class="glass-card p-6 scroll-anim delay-100"><h4 class="text-gold font-comfortaa mb-2">2. Audience segmentation</h4><p class="text-xs text-grey">Not every person in your target location is the same prospect. We define the customer segments, needs, triggers, objections, affordability context, and likely service-fit signals that should shape campaigns.</p></div>
+                <div class="glass-card p-6 scroll-anim delay-200"><h4 class="text-gold font-comfortaa mb-2">3. Offer strategy</h4><p class="text-xs text-grey">The offer must be clear, commercially sensible, and consistent with the quality of your service. It should attract relevant enquiries without training the market to wait for discounts.</p></div>
+                <div class="glass-card p-6 scroll-anim"><h4 class="text-gold font-comfortaa mb-2">4. Campaign architecture</h4><p class="text-xs text-grey">We structure campaigns around business priorities, audience segments, service lines, locations served, funnel stages, and measurement requirements.</p></div>
+                <div class="glass-card p-6 scroll-anim delay-100"><h4 class="text-gold font-comfortaa mb-2">5. Creative strategy</h4><p class="text-xs text-grey">Creative is not decoration. It communicates relevance, trust, proof, service clarity, and the next action. We develop a strategic creative direction rather than relying on random promotional posts.</p></div>
+                <div class="glass-card p-6 scroll-anim delay-200"><h4 class="text-gold font-comfortaa mb-2">6. Landing pages and lead capture</h4><p class="text-xs text-grey">A prospect should understand what is being offered, who it is relevant for, what will happen next, and why they should enquire. We improve the handoff between campaign interest and lead capture.</p></div>
+                <div class="glass-card p-6 scroll-anim"><h4 class="text-gold font-comfortaa mb-2">7. Lead qualification and follow-up</h4><p class="text-xs text-grey">We help define lead fields, routing logic, CRM workflows, response expectations, appointment scripts, reminders, and the reporting needed to find where prospects are lost.</p></div>
+                <div class="glass-card p-6 scroll-anim delay-100"><h4 class="text-gold font-comfortaa mb-2">8. Retargeting and reactivation</h4><p class="text-xs text-grey">Not every prospect will enquire or book immediately. We build appropriate follow-up and retargeting paths for relevant audiences while respecting customer expectations and applicable platform rules.</p></div>
+                <div class="glass-card p-6 scroll-anim delay-200"><h4 class="text-gold font-comfortaa mb-2">9. Measurement and optimisation</h4><p class="text-xs text-grey">We evaluate the system based on movement through the funnel, not only impressions or platform-generated lead counts.</p></div>
+            </div>
+
+            <div class="glass-card p-8 rounded-sm scroll-anim mb-12">
+                <h3 class="text-2xl text-white font-comfortaa mb-6">Metrics that matter</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm text-grey">
+                        <thead class="bg-charcoal text-white font-comfortaa text-xs uppercase">
+                            <tr><th class="p-4 border-b border-borderline">Metric</th><th class="p-4 border-b border-borderline">What it means</th><th class="p-4 border-b border-borderline">Why it matters</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-borderline"><td class="p-4 text-gold font-semibold">CPL</td><td class="p-4">Cost per lead</td><td class="p-4">Shows what it costs to generate an enquiry, but does not show lead quality</td></tr>
+                            <tr class="border-b border-borderline"><td class="p-4 text-gold font-semibold">Qualified lead rate</td><td class="p-4">Percentage of leads that match your basic fit criteria</td><td class="p-4">Indicates whether campaigns and offers are attracting relevant prospects</td></tr>
+                            <tr class="border-b border-borderline"><td class="p-4 text-gold font-semibold">Appointment rate</td><td class="p-4">Percentage of leads that schedule an appointment</td><td class="p-4">Shows the effectiveness of qualification, follow-up, and booking process</td></tr>
+                            <tr class="border-b border-borderline"><td class="p-4 text-gold font-semibold">Show-up rate</td><td class="p-4">Percentage of booked appointments that attend</td><td class="p-4">Reveals reminder quality, intent strength, and operational follow-through</td></tr>
+                            <tr class="border-b border-borderline"><td class="p-4 text-gold font-semibold">Conversion rate</td><td class="p-4">Percentage of attended appointments that become customers</td><td class="p-4">Connects demand generation to consultation and sales effectiveness</td></tr>
+                            <tr class="border-b border-borderline"><td class="p-4 text-gold font-semibold">CAC</td><td class="p-4">Customer acquisition cost</td><td class="p-4">Estimates what the business spends to acquire one new customer</td></tr>
+                            <tr class="border-b border-borderline"><td class="p-4 text-gold font-semibold">Revenue per customer</td><td class="p-4">Average revenue generated per acquired customer</td><td class="p-4">Helps evaluate whether acquisition spend is commercially sustainable</td></tr>
+                            <tr class="border-b border-borderline"><td class="p-4 text-gold font-semibold">ROAS</td><td class="p-4">Return on ad spend, where revenue attribution is reliable</td><td class="p-4">Helps compare attributable revenue with advertising spend</td></tr>
+                            <tr><td class="p-4 text-gold font-semibold">Repeat customer rate</td><td class="p-4">Percentage of customers who return</td><td class="p-4">Indicates retention strength and reduces overdependence on new acquisition</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <div class="glass-card p-8 border-l-4 border-gold scroll-anim">
+                    <h4 class="text-white font-comfortaa mb-2 text-lg">Important note</h4>
+                    <p class="text-sm text-grey">Metrics should be interpreted in context. A lower-cost lead is not automatically better if it is less likely to book, show up, or convert. The goal is a better-quality acquisition system, not simply cheaper enquiries.</p>
+                </div>
+                <div class="glass-card p-8 border-l-4 border-red scroll-anim delay-100">
+                    <h4 class="text-white font-comfortaa mb-2 text-lg">What we do not promise</h4>
+                    <p class="text-sm text-grey">Bizkorp does not guarantee lead volume, patient or customer outcomes, revenue, ROI, platform performance, or medical outcomes. Advertising performance is influenced by market conditions, offer quality, service availability, response speed, sales and consultation process, pricing, competition, customer suitability, and many other variables. What we do provide is a structured approach to improving the parts of the acquisition system that can be measured, managed, and optimised.</p>
+                </div>
+            </div>
+
+            <div class="text-center scroll-anim bg-charcoal p-12 rounded-3xl border border-white/5">
+                <p class="text-white mb-6 text-xl font-comfortaa">Make your marketing accountable to the appointment journey.</p>
+                <a href="contact.html" class="btn-primary px-8 py-4 font-comfortaa text-sm uppercase tracking-widest font-semibold">Book an Appointment Funnel Review</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. AI PROCESS AUTOMATION SECTION -->
+    <!-- ========================================== -->
+    <section id="ai-automation" class="py-24 bg-charcoal relative-z border-t border-borderline">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            
+            <div class="max-w-4xl mb-16 scroll-anim">
+                <h4 class="text-gold text-xs uppercase tracking-widest mb-3">AI process automation page</h4>
+                <h2 class="text-4xl md:text-5xl text-white font-comfortaa mb-6">AI-Powered Process Automation for Early-Stage Startups</h2>
+                <p class="text-xl text-grey font-light mb-8">Build operational leverage without automating confusion. Bizkorp helps startups identify the workflows worth improving, redesign them, and implement practical AI-enabled automation with appropriate human control.</p>
+                <a href="contact.html" class="btn-primary px-8 py-4 font-comfortaa text-sm uppercase tracking-widest font-semibold inline-block">Map Your Automation Opportunities</a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-24">
+                <div class="scroll-anim">
+                    <h3 class="text-2xl font-comfortaa text-white mb-4">Do not automate chaos</h3>
+                    <p class="text-grey text-sm mb-4">AI is useful when it improves a defined process. It is not useful merely because it is fashionable, because a competitor mentions it, or because a team has purchased too many tools.</p>
+                    <p class="text-white text-sm">If a process is unclear, inconsistent, undocumented, or broken, automation may simply make the problem happen faster.</p>
+                </div>
+                <div class="scroll-anim delay-100">
+                    <div class="glass-card p-8 text-center h-full flex flex-col justify-center">
+                        <h4 class="text-white font-comfortaa mb-6 text-xl">Bizkorp uses a practical sequence:</h4>
+                        <div class="flex flex-wrap justify-center items-center gap-2 text-xs font-semibold uppercase text-gold">
+                            <span class="text-white">Map</span> &rarr; <span class="text-white">Prioritise</span> &rarr; <span class="text-white">Redesign</span> &rarr; <span class="text-white">Automate</span> &rarr; <span>Measure</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-24">
+                <div class="glass-card p-8 scroll-anim">
+                    <h3 class="text-xl text-white font-comfortaa mb-6">How we identify automation opportunities</h3>
+                    <p class="text-grey text-sm mb-6">We evaluate a workflow against the following criteria:</p>
+                    <div class="space-y-4 text-sm text-grey">
+                        <div class="border-b border-white/5 pb-2"><strong class="text-white block mb-1">Frequency</strong>How often the process occurs</div>
+                        <div class="border-b border-white/5 pb-2"><strong class="text-white block mb-1">Repetition</strong>Whether the same steps happen repeatedly</div>
+                        <div class="border-b border-white/5 pb-2"><strong class="text-white block mb-1">Human effort</strong>How much staff time is consumed</div>
+                        <div class="border-b border-white/5 pb-2"><strong class="text-white block mb-1">Error rate</strong>Whether manual handling creates avoidable mistakes</div>
+                        <div class="border-b border-white/5 pb-2"><strong class="text-white block mb-1">Business impact</strong>Whether improving the process affects revenue, cost, speed, or customer experience</div>
+                        <div class="border-b border-white/5 pb-2"><strong class="text-white block mb-1">Data availability</strong>Whether the workflow has usable inputs, records, and system access</div>
+                        <div class="border-b border-white/5 pb-2"><strong class="text-white block mb-1">Decision complexity</strong>Whether decisions are straightforward enough to support automation or assistance</div>
+                        <div><strong class="text-white block mb-1">Risk</strong>Whether a human must approve outputs because of financial, legal, customer, or reputational impact</div>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-8 scroll-anim delay-100">
+                    <h3 class="text-xl text-white font-comfortaa mb-6">Suitable automation areas</h3>
+                    <ul class="space-y-3 text-sm text-grey">
+                        <li>● Website lead capture and enrichment</li>
+                        <li>● Lead qualification and scoring</li>
+                        <li>● CRM entry, hygiene, and assignment</li>
+                        <li>● Sales follow-up and reminder workflows</li>
+                        <li>● Prospect research preparation</li>
+                        <li>● Sales pipeline updates</li>
+                        <li>● Marketing reporting and insight summaries</li>
+                        <li>● Customer onboarding sequences</li>
+                        <li>● Internal request routing</li>
+                        <li>● Knowledge-base retrieval</li>
+                        <li>● Customer-support triage</li>
+                        <li>● Repetitive content-production workflows</li>
+                        <li>● Data consolidation and operational reporting</li>
+                        <li>● Process documentation and standard operating procedures</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="text-3xl text-white font-comfortaa mb-10 text-center scroll-anim">Example Workflows</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
+                <div class="glass-card p-6 scroll-anim">
+                    <h4 class="text-white font-comfortaa mb-3 text-lg">Example workflow: lead management</h4>
+                    <p class="text-sm text-grey leading-relaxed mb-4">Lead enters website &rarr; Capture enquiry details &rarr; Validate required fields &rarr; Create or update CRM contact &rarr; Apply lead score or category rules &rarr; Assign to the appropriate sales owner &rarr; Trigger personalised follow-up sequence &rarr; Create reminder if no response occurs &rarr; Track movement through pipeline &rarr; Generate management reporting.</p>
+                    <p class="text-xs text-white/50 italic">The precise workflow will depend on your business model, team size, sales cycle, customer type, and tools already in use.</p>
+                </div>
+                <div class="glass-card p-6 scroll-anim delay-100">
+                    <h4 class="text-white font-comfortaa mb-3 text-lg">Example workflow: customer enquiry support</h4>
+                    <p class="text-sm text-grey leading-relaxed mb-4">Customer enquiry arrives &rarr; Identify topic and urgency &rarr; Retrieve relevant approved knowledge &rarr; Create response assistance for the team &rarr; Route complex or sensitive cases to the right human owner &rarr; Log the interaction in the CRM or support system &rarr; Identify recurring questions for process improvement.</p>
+                    <p class="text-xs text-white/50 italic">This approach supports the team; it does not remove responsibility from the team.</p>
+                </div>
+                <div class="glass-card p-6 scroll-anim delay-200">
+                    <h4 class="text-white font-comfortaa mb-4 text-lg">Example workflow: campaign intelligence</h4>
+                    <p class="text-sm text-grey leading-relaxed">Campaign data is collected &rarr; Consolidate agreed metrics &rarr; Compare performance against prior periods or targets &rarr; Identify major changes and anomalies &rarr; Generate an analyst-ready summary &rarr; Surface questions for human review &rarr; Create optimisation recommendations for approval &rarr; Document decisions and outcomes.</p><br>
+                    
+<p class="text-xs text-white/50 italic">This system ensures reporting drives strategic action, moving the focus away from vanity metrics and toward clear commercial outcomes.</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-10 mb-16 scroll-anim">
+                <h3 class="text-2xl text-white font-comfortaa mb-8">Automation, AI assistance, and human decisions</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm text-grey">
+                        <thead class="bg-navy text-white font-comfortaa text-xs uppercase">
+                            <tr><th class="p-4">Type</th><th class="p-4">Best use</th><th class="p-4">Example</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-borderline">
+                                <td class="p-4 text-gold font-semibold">Automation</td>
+                                <td class="p-4">Repeatable, rules-based tasks</td>
+                                <td class="p-4">Create a CRM record when a form is submitted</td>
+                            </tr>
+                            <tr class="border-b border-borderline">
+                                <td class="p-4 text-gold font-semibold">AI assistance</td>
+                                <td class="p-4">Tasks requiring summarisation, classification, drafting, retrieval, or pattern support</td>
+                                <td class="p-4">Draft a follow-up email using lead context for human review</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 text-gold font-semibold">Human decision-making</td>
+                                <td class="p-4">High-impact, sensitive, ambiguous, or accountability-heavy decisions</td>
+                                <td class="p-4">Approve pricing changes, assess exceptional customer issues, make hiring or financial decisions</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+                <div class="glass-card p-8 border-l-4 border-red scroll-anim">
+                    <h4 class="text-white text-xl font-comfortaa mb-4">Responsible implementation</h4>
+                    <p class="text-sm text-grey">Bizkorp recommends human oversight where decisions affect customers, revenue, reputation, compliance, security, or high-value commercial relationships. AI can improve speed and consistency, but accountability remains with the business.</p>
+                </div>
+                <div class="glass-card p-8 scroll-anim delay-100">
+                    <h4 class="text-white text-xl font-comfortaa mb-4">What a typical engagement can include</h4>
+                    <ul class="text-sm text-grey grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <li>● Process audit</li>
+                        <li>● Workflow mapping</li>
+                        <li>● Bottleneck analysis</li>
+                        <li>● Automation-priority roadmap</li>
+                        <li>● Tool-stack assessment</li>
+                        <li>● CRM workflow design</li>
+                        <li>● AI-assistance use-case design</li>
+                        <li>● Human approval and escalation rules</li>
+                        <li>● Implementation coordination</li>
+                        <li>● Process documentation</li>
+                        <li>● Team training and adoption support</li>
+                        <li>● Measurement and automation ROI review</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center scroll-anim bg-navy p-12 rounded-3xl border border-white/5">
+                <p class="text-white mb-6 text-xl font-comfortaa">Free your team from repetitive work—without losing operational control.</p>
+                <a href="contact.html" class="btn-primary px-8 py-4 font-comfortaa text-sm uppercase tracking-widest font-semibold">Discuss Your Automation Roadmap</a>
+            </div>
+        </div>
+    </section>
+
+     <!-- Unified Footer -->
+    <footer class="bg-charcoal border-t border-borderline py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-2 gap-10 text-xs text-grey font-light tracking-wide">
+            
+            <div class="flex flex-col gap-5">
+                <div class="flex items-center gap-3 uppercase font-medium">
+                    <img src="https://i.ibb.co/v6Qxv7h6/white-32-32.png" alt="" class="w-5 h-5 object-contain">
+                    <span class="font-comfortaa text-white text-sm">Bizkorp</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="#" aria-label="LinkedIn" class="hover:text-gold transition-colors text-grey"><svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                    <a href="https://wa.me/919633332263" aria-label="WhatsApp" class="hover:text-gold transition-colors text-grey"><svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+                    <a href="#" aria-label="Instagram" class="hover:text-gold transition-colors text-grey"><svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                </div>
+                <p>&copy; <script>document.write(new Date().getFullYear())</script> Bizkorp. All rights reserved.</p>
+            </div>
+            <div class="md:text-right flex flex-col md:items-end gap-2">
+                <h4 class="text-white font-comfortaa uppercase tracking-widest mb-1">Contact</h4>
+                <p>C1, Plot 17, 1st St Viswaapuram,<br>Saravampatti, Coimbatore - 641035</p>
+                <p class="mt-2"><a href="tel:+919633332263" class="hover:text-gold transition-colors">Ph: +91 9633332263</a></p>
+                <p><a href="mailto:director@bizkorp.com" class="hover:text-gold transition-colors">Email: director@bizkorp.com</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries, obs) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }); }, { root: null, rootMargin: '0px', threshold: 0.15 });
+            document.querySelectorAll('.scroll-anim').forEach(el => observer.observe(el));
+        });
+        window.onload = function() {
+            const canvas = document.getElementById('hero-canvas'); if(!canvas) return; const ctx = canvas.getContext('2d');
+            let width, height, nodes = [], mouse = { x: null, y: null, radius: 150 };
+            function resize() { width = canvas.width = window.innerWidth; height = canvas.height = document.body.scrollHeight; nodes = []; for(let i=0; i<Math.floor((width*height)/12000); i++) nodes.push({x: Math.random()*width, y: Math.random()*height, vx: (Math.random()-0.5)*0.4, vy: (Math.random()-0.5)*0.4, radius: Math.random()*1.5+0.5}); }
+            function animate() {
+                ctx.clearRect(0,0,width,height);
+                for(let i=0; i<nodes.length; i++) {
+                    for(let j=i+1; j<nodes.length; j++) {
+                        let dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y, dist=Math.sqrt(dx*dx+dy*dy);
+                        if(dist<130) { ctx.beginPath(); ctx.strokeStyle='rgba(255,255,255,0.05)'; ctx.lineWidth=0.5; ctx.moveTo(nodes[i].x,nodes[i].y); ctx.lineTo(nodes[j].x,nodes[j].y); ctx.stroke(); }
+                    }
+                    if(mouse.x!=null && mouse.y!=null) {
+                        let dx=nodes[i].x-mouse.x, dy=nodes[i].y-mouse.y, dist=Math.sqrt(dx*dx+dy*dy);
+                        if(dist<mouse.radius) { ctx.beginPath(); ctx.strokeStyle=`rgba(212,175,55,${(1-dist/mouse.radius)*0.4})`; ctx.lineWidth=1; ctx.moveTo(nodes[i].x,nodes[i].y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke(); nodes[i].x-=dx*0.003; nodes[i].y-=dy*0.003; }
+                    }
+                    nodes[i].x+=nodes[i].vx; nodes[i].y+=nodes[i].vy;
+                    if(nodes[i].x<0||nodes[i].x>width) nodes[i].vx*=-1; if(nodes[i].y<0||nodes[i].y>height) nodes[i].vy*=-1;
+                    ctx.beginPath(); ctx.arc(nodes[i].x,nodes[i].y,nodes[i].radius,0,Math.PI*2); ctx.fillStyle='rgba(255,255,255,0.15)'; ctx.fill();
+                } requestAnimationFrame(animate);
+            }
+            window.addEventListener('resize', resize);
+            document.body.addEventListener('mousemove', e => { mouse.x=e.clientX; mouse.y=e.clientY + window.scrollY; });
+            document.body.addEventListener('mouseleave', () => { mouse.x=null; mouse.y=null; });
+            resize(); animate();
+        };
+    </script>
+</body>
+</html>

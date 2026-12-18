@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Bizkorp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { charcoal: '#0a0f18', navy: '#1b263b', white: '#ffffff', grey: '#9ca3af', gold: '#d4af37', red: '#cc0000', borderline: 'rgba(255, 255, 255, 0.08)' }, fontFamily: { comfortaa: ['Comfortaa', 'cursive'], quicksand: ['Quicksand', 'sans-serif'] } } } }
+    </script>
+    
+<style>
+        /* Add this to increase the base font size by 3pts (default is 12pt) */
+        html { 
+            font-size: 18px; 
+        }
+        
+        body { 
+            background-color: #1b263b; 
+            color: #9ca3af; 
+            font-family: 'Quicksand', sans-serif; 
+            overflow-x: hidden; 
+            -webkit-font-smoothing: antialiased; 
+        }
+        h1, h2, h3, h4, .brand-font { font-family: 'Comfortaa', cursive; color: #ffffff; font-weight: 600; }
+        .glass-card { background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01)); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-radius: 24px; border: 1px solid rgba(255,255,255,0.05); border-top: 1px solid rgba(255,255,255,0.2); border-left: 1px solid rgba(255,255,255,0.15); box-shadow: 0 10px 30px 0 rgba(0,0,0,0.2), inset 0 0 20px rgba(255,255,255,0.02); transition: all 0.5s; position: relative; overflow: hidden; }
+        .btn-primary { border: 1px solid #d4af37; background-color: rgba(212,175,55,0.05); color: #d4af37; transition: all 0.3s ease; border-radius: 9999px; }
+        .btn-primary:hover { background-color: #d4af37; color: #0a0f18; box-shadow: 0 0 15px rgba(212, 175, 55, 0.2); }
+        .form-input { background: rgba(15, 20, 30, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); color: #ffffff; transition: all 0.3s; }
+        .form-input:focus { border-color: #d4af37; outline: none; background: rgba(15, 20, 30, 0.9); box-shadow: 0 0 10px rgba(212,175,55,0.1); }
+        select.form-input option { background-color: #0a0f18; color: #fff; }
+        #hero-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.7; }
+        .relative-z { position: relative; z-index: 10; }
+        .scroll-anim { opacity: 0; transform: translateY(40px); transition: opacity 0.8s; }
+        .scroll-anim.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Unified Header -->
+    <header class="fixed w-full top-0 z-50 bg-charcoal/80 backdrop-blur-xl border-b border-borderline">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+            <a href="index.html" class="brand-font text-2xl tracking-widest uppercase flex items-center gap-3">
+                <img src="https://i.ibb.co/v6Qxv7h6/white-32-32.png" alt="Bizkorp Logo" class="w-6 h-6 object-contain"> Bizkorp
+            </a>
+            <nav class="hidden lg:flex items-center gap-10 text-sm font-medium tracking-wide">
+                <a href="index.html" class="text-gold transition-colors duration-300">Home</a>
+                <a href="about.html" class="hover:text-gold transition-colors duration-300">About Us</a>
+                
+                <div class="relative group">
+                    <a href="services.html" class="hover:text-gold transition-colors pb-8">Services</a>
+                    <div class="absolute left-0 top-14 w-64 bg-charcoal border border-borderline rounded-sm shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                        <a href="services.html#gtm-strategy" class="block px-4 py-3 text-grey hover:bg-white/5 hover:text-white border-b border-borderline">GTM Strategy</a>
+                        <a href="services.html#performance-marketing" class="block px-4 py-3 text-grey hover:bg-white/5 hover:text-white border-b border-borderline">Performance Marketing</a>
+                        <a href="services.html#ai-automation" class="block px-4 py-3 text-grey hover:bg-white/5 hover:text-white">AI Automation</a>
+                    </div>
+                </div>
+
+                <a href="contact.html" class="hover:text-gold transition-colors duration-300">Contact Us</a>
+                <a href="contact.html" class="text-gold border border-gold/50 hover:bg-gold hover:text-charcoal px-6 py-2.5 rounded-full transition-all duration-300 uppercase text-xs tracking-widest">
+                    Book a Call
+                </a>
+            </nav>
+            <button class="lg:hidden text-grey hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </header>
+
+
+    <canvas id="hero-canvas" class="fixed inset-0"></canvas>
+
+    <main class="relative-z flex-grow pt-32 pb-24 border-b border-borderline" id="hero-section">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-5 gap-16">
+            
+            <div class="lg:col-span-2 scroll-anim">
+                <h1 class="text-4xl md:text-5xl mb-6 font-light font-comfortaa text-white">Book a Growth Strategy Call</h1>
+                <p class="text-grey leading-relaxed mb-6 text-lg">
+                    If your business has reached a point where effort is high but growth feels inconsistent, unclear, or overly dependent on a few people, start with a focused conversation.
+                </p>
+                <div class="glass-card p-8 border-l-4 border-l-gold mt-10">
+                    <p class="text-white text-sm leading-relaxed mb-6 font-medium">
+                        This is not a generic sales discussion. It is an initial discussion to understand your business context, current challenge, available evidence, and whether Bizkorp is the right partner for the next step.
+                    </p>
+                    <ul class="space-y-4 text-sm text-grey">
+                        <li>• Your business model and current stage</li>
+                        <li>• The growth or operating challenge you want to solve</li>
+                        <li>• What you have already tried</li>
+                        <li>• Where you believe the bottleneck may be</li>
+                        <li>• Relevant customer, campaign, sales, or process information</li>
+                        <li>• What a useful outcome would look like</li>
+                        <li>• Whether a diagnostic, strategy, implementation engagement, or referral is the right next step</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 scroll-anim delay-100">
+                <form class="glass-card p-8 md:p-10" onsubmit="event.preventDefault();">
+                    <h3 class="text-xl text-white mb-6 font-comfortaa border-b border-white/10 pb-4">Tell us where growth is getting stuck</h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div><label class="block text-xs uppercase tracking-widest text-grey mb-2">Name</label><input type="text" class="form-input w-full p-3 text-sm rounded-lg" required></div>
+                        <div><label class="block text-xs uppercase tracking-widest text-grey mb-2">Company</label><input type="text" class="form-input w-full p-3 text-sm rounded-lg" required></div>
+                        <div><label class="block text-xs uppercase tracking-widest text-grey mb-2">Designation</label><input type="text" class="form-input w-full p-3 text-sm rounded-lg" required></div>
+                        <div><label class="block text-xs uppercase tracking-widest text-grey mb-2">Industry</label><input type="text" class="form-input w-full p-3 text-sm rounded-lg" required></div>
+                        <div><label class="block text-xs uppercase tracking-widest text-grey mb-2">City</label><input type="text" class="form-input w-full p-3 text-sm rounded-lg" required></div>
+                        <div><label class="block text-xs uppercase tracking-widest text-grey mb-2">Website / Social Profile</label><input type="text" class="form-input w-full p-3 text-sm rounded-lg" required></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-grey mb-2">Current Monthly Revenue Range</label>
+                            <select class="form-input w-full p-3 text-sm rounded-lg appearance-none" required>
+                                <option value="" disabled selected>Select range</option>
+                                <option value="pre-revenue">Pre-revenue</option>
+                                <option value="under-5l">Under ₹5L</option>
+                                <option value="5l-20l">₹5L - ₹20L</option>
+                                <option value="20l-1cr">₹20L - ₹1Cr</option>
+                                <option value="over-1cr">Over ₹1Cr</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-grey mb-2">Team Size</label>
+                            <select class="form-input w-full p-3 text-sm rounded-lg appearance-none" required>
+                                <option value="" disabled selected>Select size</option>
+                                <option value="1-5">1 - 5</option>
+                                <option value="6-20">6 - 20</option>
+                                <option value="21-50">21 - 50</option>
+                                <option value="51+">51+</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-xs uppercase tracking-widest text-grey mb-2">What is your primary growth challenge?</label>
+                        <select class="form-input w-full p-3 text-sm rounded-lg appearance-none" required>
+                            <option value="" disabled selected>Select an area</option>
+                            <option value="gtm">Go-to-market strategy</option>
+                            <option value="performance">Performance marketing</option>
+                            <option value="automation">AI process automation</option>
+                            <option value="diagnosis">Not sure—need diagnosis</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-xs uppercase tracking-widest text-grey mb-2">Service Required</label>
+                        <input type="text" class="form-input w-full p-3 text-sm rounded-lg" placeholder="e.g. GTM Audit, Workflow Automation">
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-xs uppercase tracking-widest text-grey mb-2">Current marketing or operations setup</label>
+                        <input type="text" class="form-input w-full p-3 text-sm rounded-lg" placeholder="Tools, team structure, etc.">
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-xs uppercase tracking-widest text-grey mb-2">What have you already tried? (Optional)</label>
+                        <textarea class="form-input w-full p-3 text-sm rounded-lg h-20 resize-none"></textarea>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-xs uppercase tracking-widest text-grey mb-2">What is your expected timeline?</label>
+                        <select class="form-input w-full p-3 text-sm rounded-lg appearance-none" required>
+                            <option value="" disabled selected>Select timeline</option>
+                            <option value="immediate">Immediately</option>
+                            <option value="1-month">Within 1 month</option>
+                            <option value="3-months">1-3 months</option>
+                            <option value="planning">Just planning</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div><label class="block text-xs uppercase tracking-widest text-grey mb-2">Mobile Number</label><input type="tel" class="form-input w-full p-3 text-sm rounded-lg" required></div>
+                        <div><label class="block text-xs uppercase tracking-widest text-grey mb-2">Work Email</label><input type="email" class="form-input w-full p-3 text-sm rounded-lg" required></div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-xs uppercase tracking-widest text-grey mb-2">Preferred Contact Method</label>
+                        <select class="form-input w-full p-3 text-sm rounded-lg appearance-none" required>
+                            <option value="email">Email</option>
+                            <option value="phone">Phone Call</option>
+                            <option value="whatsapp">WhatsApp</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-8 flex items-start gap-3 mt-6">
+                        <input type="checkbox" id="consent" class="mt-1 w-4 h-4 rounded border-white/10 bg-white/5 text-gold focus:ring-gold focus:ring-offset-navy cursor-pointer" required>
+                        <label for="consent" class="text-[10px] text-grey leading-relaxed cursor-pointer select-none">I agree to be contacted by Bizkorp regarding this enquiry.</label>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full py-4 font-comfortaa text-sm uppercase tracking-widest font-semibold">Submit Strategy Request</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+   <!-- Unified Footer -->
+    <footer class="bg-charcoal border-t border-borderline py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-2 gap-10 text-xs text-grey font-light tracking-wide">
+            
+            <div class="flex flex-col gap-5">
+                <div class="flex items-center gap-3 uppercase font-medium">
+                    <img src="https://i.ibb.co/v6Qxv7h6/white-32-32.png" alt="" class="w-5 h-5 object-contain">
+                    <span class="font-comfortaa text-white text-sm">Bizkorp</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="#" aria-label="LinkedIn" class="hover:text-gold transition-colors text-grey"><svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                    <a href="https://wa.me/919633332263" aria-label="WhatsApp" class="hover:text-gold transition-colors text-grey"><svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+                    <a href="#" aria-label="Instagram" class="hover:text-gold transition-colors text-grey"><svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                </div>
+                <p>&copy; <script>document.write(new Date().getFullYear())</script> Bizkorp. All rights reserved.</p>
+            </div>
+            <div class="md:text-right flex flex-col md:items-end gap-2">
+                <h4 class="text-white font-comfortaa uppercase tracking-widest mb-1">Contact</h4>
+                <p>C1, Plot 17, 1st St Viswaapuram,<br>Saravampatti, Coimbatore - 641035</p>
+                <p class="mt-2"><a href="tel:+919633332263" class="hover:text-gold transition-colors">Ph: +91 9633332263</a></p>
+                <p><a href="mailto:director@bizkorp.com" class="hover:text-gold transition-colors">Email: director@bizkorp.com</a></p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries, obs) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }); }, { root: null, rootMargin: '0px', threshold: 0.15 });
+            document.querySelectorAll('.scroll-anim').forEach(el => observer.observe(el));
+        });
+        window.onload = function() {
+            const canvas = document.getElementById('hero-canvas'); if(!canvas) return; const ctx = canvas.getContext('2d');
+            let width, height, nodes = [], mouse = { x: null, y: null, radius: 150 };
+            function resize() { width = canvas.width = window.innerWidth; height = canvas.height = document.getElementById('hero-section').offsetHeight; nodes = []; for(let i=0; i<Math.floor((width*height)/12000); i++) nodes.push({x: Math.random()*width, y: Math.random()*height, vx: (Math.random()-0.5)*0.4, vy: (Math.random()-0.5)*0.4, radius: Math.random()*1.5+0.5}); }
+            function animate() {
+                ctx.clearRect(0,0,width,height);
+                for(let i=0; i<nodes.length; i++) {
+                    for(let j=i+1; j<nodes.length; j++) {
+                        let dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y, dist=Math.sqrt(dx*dx+dy*dy);
+                        if(dist<130) { ctx.beginPath(); ctx.strokeStyle='rgba(255,255,255,0.05)'; ctx.lineWidth=0.5; ctx.moveTo(nodes[i].x,nodes[i].y); ctx.lineTo(nodes[j].x,nodes[j].y); ctx.stroke(); }
+                    }
+                    if(mouse.x!=null && mouse.y!=null) {
+                        let dx=nodes[i].x-mouse.x, dy=nodes[i].y-mouse.y, dist=Math.sqrt(dx*dx+dy*dy);
+                        if(dist<mouse.radius) {
+                            ctx.beginPath(); ctx.strokeStyle=`rgba(212,175,55,${(1-dist/mouse.radius)*0.4})`; ctx.lineWidth=1; ctx.moveTo(nodes[i].x,nodes[i].y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke();
+                            nodes[i].x-=dx*0.003; nodes[i].y-=dy*0.003;
+                        }
+                    }
+                    nodes[i].x+=nodes[i].vx; nodes[i].y+=nodes[i].vy;
+                    if(nodes[i].x<0||nodes[i].x>width) nodes[i].vx*=-1; if(nodes[i].y<0||nodes[i].y>height) nodes[i].vy*=-1;
+                    ctx.beginPath(); ctx.arc(nodes[i].x,nodes[i].y,nodes[i].radius,0,Math.PI*2); ctx.fillStyle='rgba(255,255,255,0.15)'; ctx.fill();
+                } requestAnimationFrame(animate);
+            }
+            window.addEventListener('resize', resize);
+            document.body.addEventListener('mousemove', e => { mouse.x=e.clientX; mouse.y=e.clientY; });
+            document.body.addEventListener('mouseleave', () => { mouse.x=null; mouse.y=null; });
+            resize(); animate();
+        };
+    </script>
+</body>
+</html>
